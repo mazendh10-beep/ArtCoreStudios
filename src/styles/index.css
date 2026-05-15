@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  --cursor-size: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050506;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050506;
+  font-family: Inter, Avenir Next, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+a,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5, 5, 6, 0.18), rgba(5, 5, 6, 0.84)),
+    radial-gradient(circle at 50% 20%, transparent 0, rgba(0, 0, 0, 0.58) 76%);
+}
+
+.grain-overlay,
+.gallery-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image:
+    linear-gradient(0deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.ambient-particle {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.52);
+  box-shadow: 0 0 22px rgba(244, 239, 230, 0.3);
+  animation: particleFloat linear infinite;
+}
+
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  z-index: 100;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border: 1px solid rgba(244, 239, 230, 0.42);
+  border-radius: 999px;
+  mix-blend-mode: difference;
+}
+
+.hero-light {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(86vw, 980px);
+  height: min(72vw, 680px);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 48% 48%, rgba(244, 239, 230, 0.12), transparent 18%),
+    radial-gradient(circle at 58% 44%, rgba(159, 38, 51, 0.26), transparent 32%),
+    radial-gradient(circle at 36% 64%, rgba(127, 142, 172, 0.18), transparent 36%);
+  filter: blur(6px);
+}
+
+.hero-title {
+  text-shadow: 0 18px 80px rgba(0, 0, 0, 0.58);
+}
+
+.abstract-lines {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, transparent 0 18%, rgba(244, 239, 230, 0.12) 18.2%, transparent 18.6%),
+    linear-gradient(142deg, transparent 0 52%, rgba(215, 95, 74, 0.18) 52.2%, transparent 52.8%),
+    linear-gradient(78deg, transparent 0 72%, rgba(127, 184, 213, 0.16) 72.2%, transparent 72.7%);
+}
+
+.artwork-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 420px;
+  background: #0a0a0d;
+}
+
+.artwork-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.horror-panel {
+  background:
+    radial-gradient(circle at 38% 30%, rgba(159, 38, 51, 0.24), transparent 28%),
+    linear-gradient(135deg, #070607, #151116 48%, #050506);
+}
+
+.horror-scanline {
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  background: repeating-linear-gradient(to bottom, transparent 0 9px, rgba(244, 239, 230, 0.07) 10px, transparent 11px);
+  animation: scanDrift 7s linear infinite;
+}
+
+.science-panel {
+  background:
+    radial-gradient(circle at 48% 48%, rgba(127, 184, 213, 0.2), transparent 30%),
+    linear-gradient(135deg, #07090d, #111722 52%, #050506);
+}
+
+.science-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(127, 184, 213, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 184, 213, 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(700px) rotateX(58deg) translateY(16%);
+  transform-origin: bottom;
+}
+
+.science-orbits {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.science-orbits span {
+  animation: orbitSpin 8s linear infinite;
+}
+
+.science-orbits span:nth-child(2) {
+  transform: rotateX(64deg) rotateZ(18deg);
+}
+
+.science-orbits span:nth-child(3) {
+  transform: rotateY(62deg) rotateZ(-28deg);
+}
+
+.farm-panel {
+  background:
+    linear-gradient(180deg, #1b1711, #1f261b 54%, #0a0c08),
+    radial-gradient(circle at 50% 20%, rgba(215, 95, 74, 0.24), transparent 24%);
+}
+
+.farm-sun {
+  position: absolute;
+  left: 60%;
+  top: 18%;
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(244, 239, 230, 0.88), rgba(215, 95, 74, 0.34) 44%, transparent 70%);
+  filter: blur(1px);
+  animation: sunPulse 6s ease-in-out infinite;
+}
+
+.farm-panel > span {
+  animation: cropWind 4s ease-in-out infinite;
+}
+
+.wind-lines {
+  position: absolute;
+  inset: 0;
+}
+
+.wind-lines span {
+  position: absolute;
+  left: 12%;
+  width: 58%;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(244, 239, 230, 0.26), transparent);
+  animation: windMove 5s ease-in-out infinite;
+}
+
+.wind-lines span:nth-child(1) {
+  top: 28%;
+}
+
+.wind-lines span:nth-child(2) {
+  top: 46%;
+  animation-delay: 1.2s;
+}
+
+.wind-lines span:nth-child(3) {
+  top: 62%;
+  animation-delay: 2.1s;
+}
+
+.game-row {
+  border-radius: 0;
+}
+
+.video-placeholder {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(244, 239, 230, 0.12), transparent 20%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.22));
+}
+
+.media-thumb {
+  min-height: 86px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #09090b;
+}
+
+.media-knifemare {
+  background:
+    linear-gradient(135deg, rgba(159, 38, 51, 0.36), transparent),
+    repeating-linear-gradient(90deg, rgba(244, 239, 230, 0.05) 0 1px, transparent 1px 16px),
+    #0a0506;
+}
+
+.media-phy6 {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(127, 184, 213, 0.4), transparent 34%),
+    linear-gradient(135deg, rgba(127, 142, 172, 0.22), transparent),
+    #060a0f;
+}
+
+.media-harvest-season {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(215, 95, 74, 0.28), transparent 28%),
+    repeating-linear-gradient(0deg, rgba(156, 166, 108, 0.2) 0 7px, transparent 7px 19px),
+    #11130d;
+}
+
+.gallery-tile {
+  position: relative;
+  display: flex;
+  min-height: 440px;
+  min-width: min(78vw, 360px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 24px;
+  filter: grayscale(1) saturate(0.55);
+  transition: transform 500ms ease, filter 500ms ease, border-color 500ms ease;
+}
+
+.gallery-tile:hover {
+  transform: translateY(-10px) scale(1.015);
+  border-color: rgba(244, 239, 230, 0.28);
+  filter: grayscale(0) saturate(0.95);
+}
+
+.gallery-horror {
+  background:
+    radial-gradient(circle at 40% 26%, rgba(159, 38, 51, 0.52), transparent 28%),
+    linear-gradient(145deg, #050506, #201015);
+}
+
+.gallery-sci {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(127, 184, 213, 0.45), transparent 30%),
+    linear-gradient(145deg, #06090e, #152033);
+}
+
+.gallery-farm {
+  background:
+    radial-gradient(circle at 58% 20%, rgba(215, 95, 74, 0.32), transparent 26%),
+    linear-gradient(145deg, #17130d, #26301e);
+}
+
+.contact-glass {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)),
+    radial-gradient(circle at 18% 0%, rgba(159, 38, 51, 0.12), transparent 28rem);
+  backdrop-filter: blur(18px);
+}
+
+.form-field {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 5, 6, 0.42);
+  color: #f4efe6;
+  outline: none;
+  padding: 14px 16px;
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.form-field:focus {
+  border-color: rgba(215, 95, 74, 0.6);
+  background: rgba(5, 5, 6, 0.64);
+  box-shadow: 0 0 0 4px rgba(159, 38, 51, 0.12);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0, 20px, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(18px, -120px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes scanDrift {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotateZ(0deg) rotateX(64deg);
+  }
+  to {
+    transform: rotateZ(360deg) rotateX(64deg);
+  }
+}
+
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.74;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes cropWind {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(0.95);
+  }
+  50% {
+    transform: translateX(-49%) scaleX(1);
+  }
+}
+
+@keyframes windMove {
+  0%,
+  100% {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  40%,
+  70% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateX(54px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
